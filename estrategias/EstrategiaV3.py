@@ -17,8 +17,6 @@ descargan mediante ``CargaDatos.descargar_datos``.
 """
 
 import math
-import sys
-from pathlib import Path
 
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -29,11 +27,7 @@ from sklearn.metrics import (
     recall_score,
 )
 
-if __package__ in {None, ""}:
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from src.CargaDatos import descargar_datos
-else:
-    from .CargaDatos import descargar_datos
+from ProyectoHM.src.CargaDatos import descargar_datos
 
 
 def _detectar_cruces(cierre, periodo_rapido, periodo_lento):

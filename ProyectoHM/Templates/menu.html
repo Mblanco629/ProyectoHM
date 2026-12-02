@@ -11,13 +11,20 @@
     <a href="{% url 'grafico_ticker' %}"{% if request.resolver_match.url_name == 'grafico_ticker' %} aria-current="page"{% endif %}>
         Gráfico de ticker
     </a>
-    <a href="{% url 'estrategia3' %}"{% if request.resolver_match.url_name == 'estrategia3' %} aria-current="page"{% endif %}>
-        Estrategia 3
-    </a>
-    <a href="{% url 'estrategia_v1' %}"{% if request.resolver_match.url_name == 'estrategia_v1' %} aria-current="page"{% endif %}>
-        Estrategia V1
-    </a>
-    <a href="{% url 'estrategia_v2' %}"{% if request.resolver_match.url_name == 'estrategia_v2' %} aria-current="page"{% endif %}>
-        Estrategia V2
-    </a>
+    <div class="site-nav-dropdown">
+        <span class="site-nav-dropdown-label"{% if request.resolver_match.url_name == 'estrategia_v1' or request.resolver_match.url_name == 'estrategia_v2' or request.resolver_match.url_name == 'estrategia3' %} aria-current="page"{% endif %}>
+            Estrategias
+        </span>
+        <div class="site-nav-dropdown-menu">
+            <a href="{% url 'estrategia_v1' %}"{% if request.resolver_match.url_name == 'estrategia_v1' %} aria-current="page"{% endif %}>
+                Estrategia V1
+            </a>
+            <a href="{% url 'estrategia_v2' %}"{% if request.resolver_match.url_name == 'estrategia_v2' %} aria-current="page"{% endif %}>
+                Estrategia V2
+            </a>
+            <a href="{% url 'estrategia3' %}"{% if request.resolver_match.url_name == 'estrategia3' %} aria-current="page"{% endif %}>
+                Estrategia V3
+            </a>
+        </div>
+    </div>
 </nav>

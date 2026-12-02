@@ -15,16 +15,8 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from ProyectoHM.views import (
-    home,
-    estrategia3,
-    estrategia_v1,
-    estrategia_v2,
-    chatbot,
-    indicadores,
-    grafico_ticker,
-)
+from django.urls import include, path
+from ProyectoHM.views import chatbot, grafico_ticker, home, indicadores
 
 
 urlpatterns = [
@@ -33,7 +25,5 @@ urlpatterns = [
     path('chatbot/', chatbot, name='chatbot'),
     path('indicadores/', indicadores, name='indicadores'),
     path('grafico-ticker/', grafico_ticker, name='grafico_ticker'),
-    path('estrategia3/', estrategia3, name='estrategia3'),
-    path('estrategiav1/', estrategia_v1, name='estrategia_v1'),
-    path('estrategiav2/', estrategia_v2, name='estrategia_v2'),
+    path('', include('estrategias.urls')),
 ]

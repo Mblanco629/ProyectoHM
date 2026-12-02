@@ -105,6 +105,64 @@ body {
     box-shadow: inset 0 -2px var(--accent);
 }
 
+.site-nav-dropdown {
+    position: relative;
+}
+
+.site-nav-dropdown-label {
+    display: inline-block;
+    padding: 0.45rem 0.55rem;
+    border-radius: 7px;
+    color: #bdc9d8;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 150ms ease, background-color 150ms ease;
+}
+
+.site-nav-dropdown-label::after {
+    content: " ▾";
+}
+
+.site-nav-dropdown:hover .site-nav-dropdown-label,
+.site-nav-dropdown-label[aria-current="page"] {
+    color: #f8fafc;
+    background: #1b293a;
+}
+
+.site-nav-dropdown-label[aria-current="page"] {
+    box-shadow: inset 0 -2px var(--accent);
+}
+
+.site-nav-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    display: none;
+    min-width: max-content;
+    padding: 0.3rem;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #0b111b;
+    box-shadow: 0 12px 28px #0008;
+}
+
+.site-nav-dropdown:hover .site-nav-dropdown-menu,
+.site-nav-dropdown:focus-within .site-nav-dropdown-menu {
+    display: grid;
+}
+
+.site-nav-dropdown-menu a {
+    padding: 0.55rem 0.7rem;
+}
+
+.site-nav-dropdown-menu a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 .site-nav-user {
     align-self: center;
     padding: 0.55rem 0.4rem;

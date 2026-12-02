@@ -68,3 +68,25 @@ class GraficoTickerTests(SimpleTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Introduce un ticker válido")
         descargar_datos.assert_not_called()
+
+
+class HomeTests(SimpleTestCase):
+    @patch("ProyectoHM.views._feed_items")
+    def test_home_muestra_las_fuentes_y_sus_noticias(self, feed_items):
+        feed_items.return_value = [
+            {
+                "title": "Mercados al alza",
+                "url": "https://example.com/noticia",
+                "published": "2026-11-24",
+            }
+        ]
+
+        response = self.client.get(reverse("home"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            [feed["name"] for feed in response.context["feeds"]],
+            ["Expansión", "Cinco Días"],
+        )
+        self.assertContains(response, "Mercados al alza")
+        self.assertEqual(feed_items.call_count, 2)
